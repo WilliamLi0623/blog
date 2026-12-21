@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <style>
+      .title { font: 700 22px 'Segoe UI', system-ui, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 14px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+      .hdr { font: 700 15px 'Segoe UI', system-ui, sans-serif; fill: #f8fafc; }
+      .mono { font: 500 13.5px Consolas, 'Cascadia Mono', monospace; fill: #cbd5e1; }
+      .lbl { font: 600 12.5px 'Segoe UI', system-ui, sans-serif; fill: #e2e8f0; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" rx="16" fill="#0f172a"/>
+  <text x="600" y="46" text-anchor="middle" class="title">OCI Cross-Tenancy Multi-Region DRG + NAT on DRG Topology</text>
+  <text x="600" y="72" text-anchor="middle" class="sub">3 PAYG Tenancies Full Mesh (End-to-End Jumbo MTU 9000) + 1 Always Free Control Tenancy</text>
+
+  <!-- SJ Box -->
+  <rect x="60" y="110" width="410" height="185" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+  <rect x="60" y="110" width="410" height="44" rx="12" fill="#0284c7"/>
+  <rect x="60" y="142" width="410" height="12" fill="#0284c7"/>
+  <text x="265" y="138" text-anchor="middle" class="hdr">SJ  (us-sanjose-1 | PAYG)</text>
+  <text x="265" y="188" text-anchor="middle" class="mono">VCN Real:   10.0.0.0/16</text>
+  <text x="265" y="220" text-anchor="middle" class="mono">NAT on DRG: 10.3.0.0/16</text>
+  <text x="265" y="252" text-anchor="middle" class="mono">DRG: 1  |  RPC: 2  |  MTU 9000</text>
+
+  <!-- TYO Box -->
+  <rect x="730" y="110" width="410" height="185" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+  <rect x="730" y="110" width="410" height="44" rx="12" fill="#0284c7"/>
+  <rect x="730" y="142" width="410" height="12" fill="#0284c7"/>
+  <text x="935" y="138" text-anchor="middle" class="hdr">TYO (ap-tokyo-1 | PAYG)</text>
+  <text x="935" y="188" text-anchor="middle" class="mono">VCN Real:   10.0.0.0/16</text>
+  <text x="935" y="220" text-anchor="middle" class="mono">NAT on DRG: 10.4.0.0/16</text>
+  <text x="935" y="252" text-anchor="middle" class="mono">DRG: 1  |  RPC: 2  |  MTU 9000</text>
+
+  <!-- KIX Box -->
+  <rect x="60" y="405" width="450" height="185" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2.2"/>
+  <rect x="60" y="405" width="450" height="44" rx="12" fill="#059669"/>
+  <rect x="60" y="437" width="450" height="12" fill="#059669"/>
+  <text x="285" y="433" text-anchor="middle" class="hdr">KIX (ap-osaka-1 | PAYG, Acceptor Only)</text>
+  <text x="285" y="483" text-anchor="middle" class="mono">VCN Real:   10.2.0.0/16 (No NAT)</text>
+  <text x="285" y="515" text-anchor="middle" class="mono">Single-Region Subscribed</text>
+  <text x="285" y="547" text-anchor="middle" class="mono">DRG: 1  |  RPC: 2  |  MTU 9000</text>
+
+  <!-- SG Box -->
+  <rect x="690" y="405" width="450" height="185" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2"/>
+  <rect x="690" y="405" width="450" height="44" rx="12" fill="#b45309"/>
+  <rect x="690" y="437" width="450" height="12" fill="#b45309"/>
+  <text x="915" y="433" text-anchor="middle" class="hdr">SG  (ap-singapore-2 | Always Free)</text>
+  <text x="915" y="483" text-anchor="middle" class="mono">VCN Real:   10.0.0.0/16 -&gt; NAT 10.5/16</text>
+  <text x="915" y="515" text-anchor="middle" class="mono">RPC Quota:  0 (400 LimitExceeded)</text>
+  <text x="915" y="547" text-anchor="middle" class="mono">Public Backbone Only (~50 Mbps cap)</text>
+
+  <!-- Links -->
+  <line x1="476" y1="202" x2="724" y2="202" stroke="#38bdf8" stroke-width="2.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+  <rect x="512" y="174" width="176" height="54" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="600" y="196" text-anchor="middle" class="lbl">Cross-Tenancy RPC</text>
+  <text x="600" y="216" text-anchor="middle" class="lbl">100.0 ms | MTU 9000</text>
+
+  <line x1="265" y1="301" x2="265" y2="399" stroke="#38bdf8" stroke-width="2.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+  <rect x="95" y="323" width="156" height="54" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="173" y="345" text-anchor="middle" class="lbl">RPC 107.0 ms</text>
+  <text x="173" y="365" text-anchor="middle" class="lbl">MTU 9000</text>
+
+  <line x1="734" y1="295" x2="512" y2="412" stroke="#34d399" stroke-width="2.6" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <rect x="505" y="320" width="210" height="54" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+  <text x="610" y="342" text-anchor="middle" class="lbl">RPC 8.6 ms | MTU 9000</text>
+  <text x="610" y="362" text-anchor="middle" class="lbl">2-Hop Transit: +0.15 ms</text>
+
+  <line x1="935" y1="301" x2="935" y2="399" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="8,6" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <rect x="952" y="323" width="188" height="54" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="1046" y="345" text-anchor="middle" class="lbl">Public IP Backbone</text>
+  <text x="1046" y="365" text-anchor="middle" class="lbl">68.3 ms (No RPC)</text>
+</svg>
